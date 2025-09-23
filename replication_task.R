@@ -1,13 +1,20 @@
+# Replication Task ----
+
+# libraries ----
 library(dplyr)
 library(haven)
 library(estimatr)
 library(broom)
 library(kableExtra)
 
-# Load data
+# load data ----
 data <- read_dta("rep_pack/data/STYL_Final.dta")
+
+# only examine baseline data, like in the AER.do file
 baseline_data <- data[data$round == 1, ]
 
+# map var names to the human explanations from the PDF
+# come back to check the criminal one??
 baseline_vars_mapping <- list(
   "age_b" = "Age",
   "livepartner_b" = "Married or partnered", 
@@ -32,18 +39,20 @@ baseline_vars_mapping <- list(
 baseline_vars <- names(baseline_vars_mapping)
 available_vars <- baseline_vars[baseline_vars %in% names(baseline_data)]
 
-# --- Table 1 function ---
+# create table 1 with checks----
 create_table1_safe <- function(data, vars, var_labels, cluster_var = "strata") {
   
+  # set empty list to fill
   table_list <- list()
   
+  # loop through vars
   for (v in vars) {
     if (!v %in% names(data)) next
     
     var_data <- data[[v]]
     mean_val <- mean(var_data, na.rm = TRUE)
     
-    # Fit model safely
+    # fit model safely
     model <- lm_robust(
       formula = as.formula(
         paste0(v, " ~ tpassonly + cashassonly + tpcashass + factor(cg_strata) + factor(tp_strata_alt)")
@@ -53,22 +62,23 @@ create_table1_safe <- function(data, vars, var_labels, cluster_var = "strata") {
       se_type = "CR2"
     )
     
-    # Extract coefficients, fill missing with "NA"
-    coef_tbl <- broom::tidy(model) %>%
-      filter(term %in% c("tpassonly","cashassonly","tpcashass")) %>%
+    # extract coefficients
+    coef_tbl <- broom::tidy(model) |>
+      filter(term %in% c("tpassonly","cashassonly","tpcashass")) |>
       mutate(
         estimate = ifelse(is.na(estimate), "NA", sprintf("%.2f", estimate)),
         p.value = ifelse(is.na(p.value), "NA", sprintf("%.3f", p.value))
       )
     
-    # Safe joint F-test
+    # safe joint F-test (because i was having issues with multicollinearity)
     non_aliased <- coef_tbl$term[coef_tbl$estimate != "NA"]
     joint_p <- if(length(non_aliased) > 1){
       tryCatch({
-        linearHypothesis(model, non_aliased, test="F")$`Pr(>F)`[2] %>% round(3)
+        linearHypothesis(model, non_aliased, test="F")$`Pr(>F)`[2] |> round(3)
       }, error = function(e) "NA")
     } else "NA"
     
+    # now use our table list to pull everything together
     table_list[[v]] <- data.frame(
       Variable = var_labels[[v]],
       Mean = sprintf("%.2f", mean_val),
@@ -83,48 +93,47 @@ create_table1_safe <- function(data, vars, var_labels, cluster_var = "strata") {
     )
   }
   
+  # the final table
   final_table <- do.call(rbind, table_list)
   return(final_table)
 }
 
-# --- Run table ---
+# call the fxn
 table1_safe <- create_table1_safe(baseline_data, available_vars, baseline_vars_mapping)
 
-# --- Format AER-style table ---
-library(kableExtra)
-library(dplyr)
-
-# --- Format Table 1 in AER style ---
-formatted_table <- table1_safe %>%
+# format table 1 ----
+formatted_table <- table1_safe |>
   kable(
     col.names = c(
       " ", "Sample Mean",
-      "Coeff.", "p-value",  # Assigned therapy
-      "Coeff.", "p-value",  # Assigned cash
-      "Coeff.", "p-value",  # Assigned both
-      "F-test"              # Joint F-test
+      "Coeff.", "p-value",  # assigned therapy
+      "Coeff.", "p-value",  # assigned cash
+      "Coeff.", "p-value",  # assigned both
+      "F-test"              # F-test
     ),
     align = c("l", rep("c", 7)),
     caption = paste0("Test of randomization balance (N = ", nrow(baseline_data), ")"),
     row.names = FALSE
-  ) %>%
+  ) |>
   kable_styling(
     bootstrap_options = c("striped", "hover", "condensed"),
     full_width = FALSE,
     position = "center",
     font_size = 12
-  ) %>%
+  ) |>
+  # create the like double header columns
   add_header_above(c(
     " " = 2,
     "Assigned therapy" = 2,
     "Assigned cash" = 2,
     "Assigned both" = 2,
     "p-value" = 1
-  )) %>%
+  )) |>
+  # add the title
   add_header_above(c(
     "TABLE 1—BASELINE SUMMARY STATISTICS AND TEST OF BALANCE FOR SELECT COVARIATES" = 9
-  )) %>%
+  )) |>
   column_spec(1, bold = TRUE)
 
-# Display the table
+# print table!
 print(formatted_table)
