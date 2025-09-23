@@ -1,0 +1,437 @@
+#LyX 2.2 created this file. For more info see http://www.lyx.org/
+\lyxformat 508
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\begin_preamble
+\def\changemargin#1#2{\list{}{\rightmargin#2\leftmargin#1}\item[]}
+\let\endchangemarging=\endlist
+\end_preamble
+\use_default_options true
+\maintain_unincluded_children false
+\language english
+\language_package default
+\inputencoding auto
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize default
+\spacing single
+\use_hyperref false
+\papersize default
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\leftmargin 1in
+\topmargin 1in
+\rightmargin 1in
+\bottommargin 1in
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\quotes_language english
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Title
+STYL Replication Files
+\end_layout
+
+\begin_layout Standard
+This folder contains all of the materials needed to replicate the evaluation
+ of the Sustainable Transformation of Youth in Liberia (STYL) program, including
+ results for the following papers:
+\end_layout
+
+\begin_layout Itemize
+Blattman, C., J.
+ Jamison, T.
+ Koroknay-Palicz, K.
+ Rodrigues, and M.
+ Sheridan (2016).
+ Measuring the Measurement Error: A Method to Qualitatively Validate Survey
+ Data.
+
+\emph on
+ 
+\emph default
+Forthcoming in 
+\emph on
+Journal of Development Economics.
+\end_layout
+
+\begin_layout Itemize
+Blattman, C., J.
+ Jamison, and M.
+ Sheridan (2016).
+ Reducing Crime and Violence: Experimental Evidence on Adult Noncognitive
+ Investments in Liberia.
+ Forthcoming at 
+\emph on
+American Economic Review.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Part*
+Background information
+\end_layout
+
+\begin_layout Section*
+Program overview
+\end_layout
+
+\begin_layout Standard
+The STYL study was designed to evaluate the effects of group cognitive behaviora
+l therapy and a cash grant.
+ We recruited 999 criminally-engaged Liberian men and randomized half to
+ eight weeks of group cognitive behavioral therapy, fostering self regulation,
+ patience, and noncriminal values.
+ Following the completion of therapy, we randomized half of the men to receive
+ $200 grants.
+ 
+\end_layout
+
+\begin_layout Section*
+Data Collection
+\end_layout
+
+\begin_layout Standard
+For logistical reasons we recruited, treated, and studied the men in three
+ phases.
+ The variable 
+\begin_inset Quotes eld
+\end_inset
+
+phase
+\begin_inset Quotes erd
+\end_inset
+
+ identifies the three phases.
+ Note that phase==0 corresponds to phase 3.
+\end_layout
+
+\begin_layout Subsection*
+Baseline
+\end_layout
+
+\begin_layout Standard
+Before treatment, all 999 participants completed a baseline survey.
+ These variables end in 
+\begin_inset Quotes eld
+\end_inset
+
+_b.
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection*
+Endline
+\end_layout
+
+\begin_layout Standard
+We tried to survey each subject an additional four times: (i and ii) at
+ “short-run” endline surveys 2 and 5 weeks after the grants; and (iii and
+ iv) at two “longrun” endline surveys 12 and 13 months after grants.
+ The exception is the 100 men in the pilot, which had a single “short run”
+ survey 3 weeks after grants.
+ The variable 
+\begin_inset Quotes eld
+\end_inset
+
+round
+\begin_inset Quotes erd
+\end_inset
+
+ identifies these rounds.
+ These variables end in 
+\begin_inset Quotes eld
+\end_inset
+
+_e.
+\begin_inset Quotes erd
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section*
+Dataset Structure
+\end_layout
+
+\begin_layout Subsection*
+Sample
+\end_layout
+
+\begin_layout Standard
+Each participant has a unique "partid".
+ The three treatment assignments are 
+\emph on
+cashassonly
+\emph default
+ (assigned to only receive the cash grant),
+\emph on
+ tpassonly
+\emph default
+ (assigned to only receive therapy), and 
+\emph on
+tpcashass
+\emph default
+ (assigned to receive both).
+\end_layout
+
+\begin_layout Subsection*
+Transformed Variables
+\end_layout
+
+\begin_layout Standard
+We have transformed a number of our survey variables.
+ In each case, we retain the original variable and create a new version
+ according a several naming conventions.
+ We outline those here: 
+\end_layout
+
+\begin_layout Itemize
+"_resc" indicates that a variable was rescaled, possibly so that an increase
+ is bad/good.
+ 
+\end_layout
+
+\begin_layout Itemize
+"_z" or "_std" indicates that a variable has been standardized.
+\end_layout
+
+\begin_layout Itemize
+"_p99" indicates that a variable was topcoded at the 99th percentile.
+\end_layout
+
+\begin_layout Itemize
+"_usd" indicates that values that have been converted to US dollars.
+ 
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Quotes eld
+\end_inset
+
+_st
+\begin_inset Quotes erd
+\end_inset
+
+ indicates variables measured during the short term (rounds 1 and 2)
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Quotes eld
+\end_inset
+
+_lt
+\begin_inset Quotes erd
+\end_inset
+
+ indicates variables measured during the long term (rounds 5 and 6).
+\end_layout
+
+\begin_layout Subsection*
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Part*
+Replication steps
+\end_layout
+
+\begin_layout Standard
+The following outlines the steps needed to replicate both papers associated
+ with the STYL project (these need to be run in STATA 14).
+\end_layout
+
+\begin_layout Enumerate
+Run 
+\noun on
+STYL_Construction.do
+\noun default
+.
+ This program takes in 
+\emph on
+STYL_Label.dta
+\emph default
+, uncleaned STYL data, and produces 
+\emph on
+STYL_Construction.dta
+\emph default
+, cleaned STYL data.
+\end_layout
+
+\begin_layout Enumerate
+Run 
+\noun on
+STYL_mergeSDV.do
+\noun default
+.
+ This program takes in 
+\emph on
+STYL_Construction.dta
+\emph default
+, applies additional cleaning for the JDE paper using 
+\emph on
+SDV_Data.cvs
+\emph default
+ (data on validated responses), 
+\emph on
+SDV_Assignments.dta
+\emph default
+ (data on validation assignment), and 
+\emph on
+SDV_EvidenceCodes.xlsx
+\emph default
+ (data on validation types), and produces 
+\emph on
+STYL_Final.dta
+\emph default
+, the final dataset used for both the AER and JDE papers.
+\end_layout
+
+\begin_layout Enumerate
+Run 
+\noun on
+STYL_Sim.do
+\noun default
+.
+ This program takes in 
+\emph on
+STYL_Final.dta
+\emph default
+, creates 1000 random assignments to use for a randomization inference robustnes
+s check for the AER paper, and produces 
+\emph on
+STYL_RI.dta
+\emph default
+.
+\end_layout
+
+\begin_layout Enumerate
+Run 
+\noun on
+AER.do
+\noun default
+.
+ This program takes in 
+\emph on
+STYL_Final.dta
+\emph default
+ and 
+\emph on
+STYL_RI.dta
+\emph default
+ to reproduce all of the tables in the AER paper.
+ They are saved in 
+\emph on
+/output/AER
+\emph default
+.
+ Note that the raw data sheets are hidden (to unhide them, right click on
+ any worksheet, click 
+\begin_inset Quotes eld
+\end_inset
+
+unhide
+\begin_inset Quotes erd
+\end_inset
+
+, and select the sheet).
+\end_layout
+
+\begin_layout Enumerate
+Run 
+\noun on
+do_RI_STYL.do
+\noun default
+.
+ This program takes in 
+\emph on
+STYL_Final.dta
+\emph default
+ performs p-value adjustments for our main comparisons.
+ They are saved in 
+\emph on
+/output/AER/WY P-values - Final
+\emph default
+.
+\end_layout
+
+\begin_layout Enumerate
+Run
+\noun on
+ JDE.do
+\noun default
+.
+ This program takes in 
+\emph on
+STYL_Final.dta
+\emph default
+, reproduces all of the tables in the JDE paper, and saves them in 
+\emph on
+/output/JDE.xlsx
+\emph default
+.
+\end_layout
+
+\end_body
+\end_document
