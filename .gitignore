@@ -2,3 +2,17 @@
 .Rhistory
 .RData
 .Ruserdata
+
+# R package/library folders
+.Rlibrary
+.Rcache
+
+# Output files
+*.Rout
+*.log
+
+# Temporary files
+*.tmp
+
+# Data files (ignore large .dta files)
+rep_pack/
