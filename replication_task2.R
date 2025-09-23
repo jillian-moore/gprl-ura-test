@@ -189,7 +189,7 @@ for (i in 1:length(outcomes)) {
   if (key %in% names(all_results)) {
     res <- all_results[[key]]
     table_rows[[key]] <- data.frame(
-      Outcome = paste0("  ", label),  # Indent outcome names
+      Outcome = paste0("  ", label),  
       Control_mean = sprintf("%.3f", res$control_mean),
       TP_ITT = sprintf("%.3f", res$tp_coef),
       TP_SE = paste0("[", sprintf("%.3f", res$tp_se), "]"),

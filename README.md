@@ -20,4 +20,22 @@ Now, each row has unique identification: partid + round + measurement_type, all 
 
 ### Table 1
 
+It's difficult to know why my F-stat and bottom summary statistics aren't accurate (although, they are in the ballpark) without being in the authors' shoes.
+
+Based on my experience with Stata, I think it could have something to do with how dummies are added (or if there's an omitted variable). The individal treatments do actually match. 
+
+Finally, there are certainly small rounding differences on my end which could somewhat affect these statistics. 
+
 ### Table 2
+
+Despite trying a few difference methods, I am still working out how the authors got their table. I ran a few different methods, and while some values are very close others have significant error.
+
+I elected not to bold the statistically significant values because mine did not match the paper's, for example.
+
+Perhaps this has to do with clusters and how the covariates are grouped, or how I cleaned the data based on the suffix. If I missed a variable or two, it could easily significantly affect the whole table.
+
+
+
+
+
+
