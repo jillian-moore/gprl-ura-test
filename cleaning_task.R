@@ -12,10 +12,6 @@ styl_final <- read_dta("rep_pack/data/STYL_Final.dta")
 # styl_final |>
 #   distinct(round)
 
-# The dataset is currently not in a pure long format. It has mixed data structures that violated the key principle of long format, i.e. one observation per row.
-# Each row mixed different time periods (_b, _e, _st, _lt), contained redundant info, and many cells were NA because not all measurement types applied to all rounds.
-# Each row now has unique identification: partid + round + measurement_type, all measurement variables without suffixes (from _b, _e, _st, _lt) time-invariant variables (treatment, demographics, etc.), and proper missing data where measurements weren't taken.
-
 # make everything character ----
 convert_to_char <- function(df) {
   df |>
@@ -28,7 +24,7 @@ non_suffix_vars <- styl_final |>
   select(-ends_with("_b"), -ends_with("_e"), -ends_with("_st"), -ends_with("_lt")) |>
   names()
 
-# get non-suffix dataa
+# get non-suffix data ----
 non_suffix_data <- styl_final |>
   select(partid, all_of(non_suffix_vars)) |>
   distinct()
@@ -87,7 +83,7 @@ endline_data <- add_missing_cols(endline_data, all_vars)
 shortterm_data <- add_missing_cols(shortterm_data, all_vars)
 longterm_data <- add_missing_cols(longterm_data, all_vars)
 
-# convert to character in case and combine all datasets
+# convert to character (in case) and combine all datasets
 pure_long <- bind_rows(
   convert_to_char(baseline_data),
   convert_to_char(endline_data),
@@ -99,7 +95,7 @@ pure_long <- bind_rows(
   select(-starts_with("surveyed")) |>
   select(-matches("_r[1-6]$"))
 
-# check the structure
+# check the structure ----
 pure_long |> 
   count(measurement_type, round, sort = TRUE)
 
@@ -107,10 +103,9 @@ pure_long |>
 
 
 
-
+# cut work ----
 
 # # debugging ----
-# 
 # # identify suffix groups ----
 # baseline   <- styl_final |> select(partid, round, ends_with("_b"))
 # short_term <- styl_final |> select(partid, round, ends_with("_st"))
