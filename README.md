@@ -18,6 +18,8 @@ Now, each row has unique identification: partid + round + measurement_type, all 
 
 # Notes on Task 4: Replication
 
+I do recommend scrolling through my R code if you want a closer look at my attempts!
+
 ## Table 1
 
 It's difficult to know why my F-stat and bottom summary statistics aren't accurate (although, they are in the ballpark) without being in the authors' shoes.
