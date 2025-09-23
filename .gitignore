@@ -16,3 +16,4 @@
 
 # Data files (ignore large .dta files)
 rep_pack/
+rep_pack/data/*.dta
