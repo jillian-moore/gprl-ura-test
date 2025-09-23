@@ -1,4 +1,4 @@
-# Replication Task ----
+# Replication Task 1 ----
 
 # libraries ----
 library(dplyr)
@@ -135,5 +135,8 @@ formatted_table <- table1_safe |>
   )) |>
   column_spec(1, bold = TRUE)
 
-# print table!
+# print table! ----
 print(formatted_table)
+
+# export ----
+kableExtra::save_kable(formatted_table, "Table1_Baseline.html")
