@@ -6,7 +6,7 @@ library(haven)
 library(estimatr)
 library(broom)
 library(kableExtra)
-library(car) # for linearHypothesis
+library(car) 
 
 # load data ----
 data <- read_dta("rep_pack/data/STYL_Final.dta")
